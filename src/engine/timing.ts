@@ -12,6 +12,7 @@ import {
   formatDate,
   laterOf,
   monthFraction,
+  nextTermEnd,
   parseDate,
   resolve,
   type PlanDates,
@@ -60,7 +61,7 @@ export function contractTiming(c: Contract, asOf: Date): ContractTiming {
   let end = termEnd;
   let window = current;
   for (let i = 0; i < 20 && window.status === "missed"; i++) {
-    end = addMonths(end, c.autoRenewMonths as number);
+    end = nextTermEnd(end, c.autoRenewMonths as number);
     window = noticeWindow(end, c.noticeDays, true, asOf);
   }
   return { window, current, slipped: true, effective: addDays(end, 1) };

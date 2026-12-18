@@ -15,6 +15,7 @@ import {
   monthName,
   planDates,
   resolve,
+  termStartFor,
   type RelDate,
 } from "../engine/dates.ts";
 import { contractRunRate, targetRunRate } from "../engine/levers.ts";
@@ -101,7 +102,7 @@ function supplierCode(name: string): string {
 /** Term start of a contract: given, or the day after the term end moved back by the term's length. */
 export function termStartOf(c: Contract, asOf: Date): Date {
   if (c.termStart) return resolve(c.termStart, asOf);
-  return addDays(addMonths(resolve(c.termEnd, asOf), -c.termMonths), 1);
+  return termStartFor(resolve(c.termEnd, asOf), c.termMonths);
 }
 
 /** The signed change on a contract, if any, with its target run-rate. */

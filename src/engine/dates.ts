@@ -83,6 +83,16 @@ export function addMonths(date: Date, months: number): Date {
   return utcDate(year, month, Math.min(date.getUTCDate(), lastDay));
 }
 
+/** The first day of a term `months` long that ends on `end`: a month-end term starts on the 1st. */
+export function termStartFor(end: Date, months: number): Date {
+  return addMonths(addDays(end, 1), -months);
+}
+
+/** The last day of the next term, `months` long, after a term that ends on `end`: a month-end term keeps ending on month ends. */
+export function nextTermEnd(end: Date, months: number): Date {
+  return addDays(addMonths(addDays(end, 1), months), -1);
+}
+
 /**
  * The sum, over every month that touches [a, b], of the days inside divided by the days in
  * that month. Both ends count. Zero when a is after b.

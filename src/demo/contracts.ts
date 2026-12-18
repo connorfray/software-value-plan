@@ -256,15 +256,18 @@ export const CONTRACTS: Contract[] = [
   make("Voxmere Meetings", "Voxmere", 6850, end(11), 60),
   make("Voxmere Phone", "Voxmere", 7800, end(4), 90),
   make("Voxmere Rooms", "Voxmere", 2900, end(5), 30),
-  make("Ironbark Endpoint", "Ironbark Security", 142800, { day: 68 }, 60, {
+  make("Ironbark Endpoint", "Ironbark Security", 143160, { day: 68 }, 60, {
     lines: [{ name: "Devices", unit: "devices", q: 2100, p: 68 }],
+    fee: 360,
+    feeLabel: "console fee",
+    billing: { kind: "monthly" },
   }),
   make("Ironbark Identity Guard", "Ironbark Security", 64000, end(6), 60, {
     lines: [{ name: "Users", unit: "users", q: 400, p: 160 }],
     billing: { kind: "monthly" },
     cutAnyTime: true,
   }),
-  make("Ironbark Vault", "Ironbark Security", 3700, end(7), 60),
+  make("Ironbark Vault", "Ironbark Security", 3340, end(7), 60),
   make("Kestrel Backup", "Kestrelware", 88400, end(8), 120, {
     reseller: "Meridian Stack Partners",
     extraLines: [

@@ -355,6 +355,11 @@ export function planCore(asOf: Date): PlanCore {
   return core;
 }
 
+/** Forgets every cached plan, so a test can change the demo data and compute again. */
+export function clearPlanCache(): void {
+  coreCache.clear();
+}
+
 function totalsFor(items: PlanItem[], filter: Filter, name: CaseName, runRateAtClose: number): Totals {
   const chosen = items.filter((i) => i.counted && (filter === "all" || i.signed));
   const bars = sumBars(chosen.map((i) => i.splits[name]));

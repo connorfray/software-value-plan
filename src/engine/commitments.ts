@@ -5,7 +5,7 @@
 import { roundMoney as r, trueUpExposure } from "../lib/contract-math/math.ts";
 import type { Contract } from "../demo/contracts.ts";
 import type { LedgerEntry } from "./baseline.ts";
-import { addDays, addMonths, daysBetween, earlierOf, laterOf, monthFraction, resolve, type PlanDates } from "./dates.ts";
+import { addDays, addMonths, daysBetween, earlierOf, laterOf, monthFraction, nextTermEnd, resolve, type PlanDates } from "./dates.ts";
 import { contractTiming, noticeWindow, type ContractTiming, type NoticeWindow } from "./timing.ts";
 
 export interface SignedChange {
@@ -121,7 +121,7 @@ export function commitmentOf(
     for (let i = 0; i < 60 && daysBetween(t, exit) >= 0; i++) {
       decisions.push(noticeWindow(t, c.noticeDays, autoRenew, asOf));
       if (!autoRenew) break;
-      t = addMonths(t, c.autoRenewMonths as number);
+      t = nextTermEnd(t, c.autoRenewMonths as number);
     }
   }
 
