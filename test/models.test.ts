@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { briefModel } from "../src/ui/models/brief.ts";
-import { planModel, CASE_LABELS } from "../src/ui/models/plan.ts";
+import { filterToShow, listedUnder, planFromPlan, planModel, CASE_LABELS } from "../src/ui/models/plan.ts";
 import { negotiationModel } from "../src/ui/models/negotiation.ts";
 import { negotiationsModel } from "../src/ui/models/negotiations.ts";
 import { spendModel, vendorSlug } from "../src/ui/models/spend.ts";
@@ -10,7 +10,7 @@ import { CASES } from "../src/demo/opportunities.ts";
 import { computePlan, type Filter } from "../src/engine/plan.ts";
 import { cents, money, shortMoney } from "../src/ui/text.ts";
 import { textProblem } from "./banned.ts";
-import { AS_OF, day, stringsOf } from "./helpers.ts";
+import { AS_OF, day, goldenPlan, stringsOf } from "./helpers.ts";
 
 const brief = briefModel(AS_OF);
 
@@ -142,5 +142,31 @@ describe("every model string is plain public text", () => {
 
   it("labels the cases", () => {
     expect(CASES.map((c) => CASE_LABELS[c])).toEqual(["Low", "Base", "High"]);
+  });
+});
+
+describe("opening one plan item from a link", () => {
+  const plan = goldenPlan();
+
+  it("switches Signed only to All stages for an unsigned item, and keeps it for a signed one", () => {
+    expect(filterToShow(plan, "signed", "OP-07")).toBe("all");
+    expect(filterToShow(plan, "signed", "OP-09")).toBe("signed");
+    expect(filterToShow(plan, "all", "OP-07")).toBe("all");
+    expect(filterToShow(plan, "all", "OP-09")).toBe("all");
+    expect(filterToShow(plan, "signed", null)).toBe("signed");
+  });
+
+  it("always lists the opened item's row, so its detail can show, under either filter on screen", () => {
+    for (const onScreen of ["all", "signed"] as Filter[]) {
+      for (const item of plan.items) {
+        const filter = filterToShow(plan, onScreen, item.o.id);
+        expect(listedUnder(filter, item)).toBe(true);
+        const m = planFromPlan(plan, "base", filter, item.o.id);
+        const rowIds = m.groups.flatMap((g) => g.table.rows.map((r) => r.id));
+        expect(rowIds, `${item.o.id} under ${onScreen}`).toContain(`row-${item.o.id}`);
+        expect(m.openId).toBe(item.o.id);
+        expect(m.details.some((d) => d.id === item.o.id)).toBe(true);
+      }
+    }
   });
 });

@@ -370,12 +370,26 @@ export function registerCsv(plan: Plan): CsvModel {
   };
 }
 
+/** Whether the register lists an item under a filter: Signed only lists counted, signed items. */
+export function listedUnder(filter: Filter, item: PlanItem): boolean {
+  return filter === "all" || (item.counted && item.signed);
+}
+
+/**
+ * The filter to use when a link opens one item. Signed only would hide an unsigned item and its
+ * detail, so opening one switches the register to All stages; otherwise the filter on screen stays.
+ */
+export function filterToShow(plan: Plan, filter: Filter, openId: string | null): Filter {
+  const item = openId ? plan.items.find((i) => i.o.id === openId) : undefined;
+  return item && !listedUnder(filter, item) ? "all" : filter;
+}
+
 export function planFromPlan(plan: Plan, caseName: CaseName, filter: Filter, openId: string | null): PlanModel {
   const d = plan.dates;
   const fy = fiscalYearLabel(d.fiscalYear);
   const t = plan.totals[filter][caseName];
   const bars = waterfallBars(plan, caseName, filter);
-  const visible = plan.items.filter((i) => filter === "all" || (i.counted && i.signed));
+  const visible = plan.items.filter((i) => listedUnder(filter, i));
   const counted = visible.filter((i) => i.counted);
   const head = REGISTER_HEAD(fy);
   const in60 = addDays(d.asOf, 60);

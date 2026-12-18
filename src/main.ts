@@ -14,7 +14,7 @@ import { briefFromPlan } from "./ui/models/brief.ts";
 import { methodFromPlan } from "./ui/models/method.ts";
 import { negotiationFromPlan, notListedReason } from "./ui/models/negotiation.ts";
 import { negotiationsFromPlan } from "./ui/models/negotiations.ts";
-import { planFromPlan } from "./ui/models/plan.ts";
+import { filterToShow, planFromPlan } from "./ui/models/plan.ts";
 import { renewalsFromPlan } from "./ui/models/renewals.ts";
 import { asOfParts } from "./ui/models/shared.ts";
 import { spendFromPlan } from "./ui/models/spend.ts";
@@ -102,6 +102,7 @@ function view(route: Route): HTMLElement {
       else if (route.param === "all") state.filter = "all";
       else if (route.param) openId = route.param.toUpperCase();
       if (openId && !plan.items.some((i) => i.o.id === openId)) return notFound(`No plan item ${route.param}.`);
+      state.filter = filterToShow(plan, state.filter, openId);
       return renderPlan(planFromPlan(plan, state.caseName, state.filter, openId), {
         onCase: (c) => {
           state.caseName = c;
