@@ -138,8 +138,11 @@ function view(route: Route): HTMLElement {
         reference,
       );
     }
-    case "spend":
-      return renderSpend(spendFromPlan(plan, route.param ? route.param.toLowerCase() : null));
+    case "spend": {
+      const model = spendFromPlan(plan, route.param ? route.param.toLowerCase() : null);
+      if (route.param && !model.selected) return notFound("No vendor at this address in the spend by vendor.");
+      return renderSpend(model);
+    }
     case "renewals":
       return renderRenewals(renewalsFromPlan(plan));
     case "method":
