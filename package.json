@@ -1,0 +1,22 @@
+{
+  "name": "software-value-plan",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Connor Fray",
+  "description": "A 100-day plan for the software spend of a company a private equity fund has just bought, with invented demo data.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
