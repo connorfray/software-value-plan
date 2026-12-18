@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { briefModel } from "../src/ui/models/brief.ts";
 import { planModel, CASE_LABELS } from "../src/ui/models/plan.ts";
-import { negotiationModel, negotiationsModel } from "../src/ui/models/negotiations.ts";
+import { negotiationModel } from "../src/ui/models/negotiation.ts";
+import { negotiationsModel } from "../src/ui/models/negotiations.ts";
 import { spendModel, vendorSlug } from "../src/ui/models/spend.ts";
 import { renewalsModel } from "../src/ui/models/renewals.ts";
 import { methodModel } from "../src/ui/models/method.ts";
